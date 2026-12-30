@@ -2,18 +2,17 @@
 package com.flame.flamemod;
 
 import net.fabricmc.api.ModInitializer;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.core.registries.Registries;
 
 public class FlameMod implements ModInitializer {
 
@@ -24,6 +23,9 @@ public class FlameMod implements ModInitializer {
 
     public static final Item LIGHTNING_CORE =
         registerItem("lightning_core", new Item(new Item.Properties()));
+
+    public static final Item FLAME_CRYSTAL =
+        registerItem("flame_crystal", new Item(new Item.Properties()));
 
     public static final Item FLAME_SWORD =
         registerItem("flame_sword",
@@ -50,14 +52,15 @@ public class FlameMod implements ModInitializer {
                 .setId(FLAME_BLOCK_KEY))
         );
 
-    public static final Item FLAME_BLOCK_ITEM =
-        registerItem("flame_block",
-            new BlockItem(FLAME_BLOCK, new Item.Properties()));
-
     private static Item registerItem(String name, Item item) {
+        ResourceKey<Item> key = ResourceKey.create(
+            Registries.ITEM,
+            Identifier.fromNamespaceAndPath(MOD_ID, name)
+        );
+
         return Registry.register(
             BuiltInRegistries.ITEM,
-            Identifier.fromNamespaceAndPath(MOD_ID, name),
+            key,
             item
         );
     }
@@ -67,3 +70,4 @@ public class FlameMod implements ModInitializer {
         System.out.println("FlameMod Loaded!");
     }
 }
+
