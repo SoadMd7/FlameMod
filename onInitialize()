@@ -1,0 +1,17 @@
+
+ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS)
+    .register(entries -> {
+        entries.accept(FLAME_INGOT);
+        entries.accept(LIGHTNING_CORE);
+        entries.accept(FLAME_CRYSTAL);
+    });
+
+ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT)
+    .register(entries -> {
+        entries.accept(FLAME_SWORD);
+    });
+
+ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS)
+    .register(entries -> {
+        entries.accept(FLAME_BLOCK);
+    });
