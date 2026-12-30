@@ -1,0 +1,39 @@
+
+package com.flame.flamemod;
+
+import net.fabricmc.api.ModInitializer;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
+import net.minecraft.core.Registry;
+
+public class FlameMod implements ModInitializer {
+
+    public static final String MOD_ID = "flamemod";
+
+    public static final Item FLAME_INGOT =
+        Registry.register(
+            BuiltInRegistries.ITEM,
+            Identifier.fromNamespaceAndPath(MOD_ID, "flame_ingot"),
+            new Item(new Item.Properties())
+        );
+
+    public static final Item LIGHTNING_CORE =
+        Registry.register(
+            BuiltInRegistries.ITEM,
+            Identifier.fromNamespaceAndPath(MOD_ID, "lightning_core"),
+            new Item(new Item.Properties())
+        );
+
+    public static final Item FLAME_CRYSTAL =
+        Registry.register(
+            BuiltInRegistries.ITEM,
+            Identifier.fromNamespaceAndPath(MOD_ID, "flame_crystal"),
+            new Item(new Item.Properties())
+        );
+
+    @Override
+    public void onInitialize() {
+        System.out.println("🔥 FlameMod Loaded!");
+    }
+}
